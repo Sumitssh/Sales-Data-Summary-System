@@ -7,9 +7,9 @@ on:
         description: "What do you want to do?"
         type: choice
         required: true
-        options: [add, view, delete, delete_all, total]
+        options: [add, view, delete, total]
       value:
-        description: "Product name (add) or Product ID (view/delete)"
+        description: "Product name (add) or Product ID (view/delete, blank = all)"
         required: false
 
 permissions:
@@ -36,13 +36,10 @@ jobs:
           VALUE: ${{ inputs.value }}
         run: |
           case "$ACTION" in
-            add)        printf '%s\n' 1 "$VALUE" 5 ;;
-            view)       printf '%s\n' 2 "$VALUE" 5 ;;
-            delete)
-              if [ -z "$VALUE" ]; then echo "Product ID is required" >&2; exit 1; fi
-              printf '%s\n' 3 "$VALUE" y 5 ;;
-            delete_all) printf '%s\n' 3 "" y 5 ;;
-            total)      printf '%s\n' 4 5 ;;
+            add)    printf '%s\n' 1 "$VALUE" 5 ;;
+            view)   printf '%s\n' 2 "$VALUE" 5 ;;
+            delete) printf '%s\n' 3 "$VALUE" y 5 ;;
+            total)  printf '%s\n' 4 5 ;;
           esac > answers.txt
           python sales_data_summary.py < answers.txt
 
