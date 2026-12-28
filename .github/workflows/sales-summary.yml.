@@ -1,0 +1,54 @@
+name: Sales Data Summary
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What do you want to do?"
+        type: choice
+        required: true
+        options: [add, view, delete, delete_all, total]
+      value:
+        description: "Product name (add) or Product ID (view/delete)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sales-data
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pandas
+
+      - name: Run program
+        env:
+          ACTION: ${{ inputs.action }}
+          VALUE: ${{ inputs.value }}
+        run: |
+          case "$ACTION" in
+            add)        printf '%s\n' 1 "$VALUE" 5 ;;
+            view)       printf '%s\n' 2 "$VALUE" 5 ;;
+            delete)
+              if [ -z "$VALUE" ]; then echo "Product ID is required" >&2; exit 1; fi
+              printf '%s\n' 3 "$VALUE" y 5 ;;
+            delete_all) printf '%s\n' 3 "" y 5 ;;
+            total)      printf '%s\n' 4 5 ;;
+          esac > answers.txt
+          python sales_data_summary.py < answers.txt
+
+      - name: Save sales.csv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sales.csv
+          git diff --cached --quiet || (git commit -m "Update sales data" && git push)
