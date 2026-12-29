@@ -11,7 +11,7 @@ concurrency:
   group: sales-data
 jobs:
   call:
-    uses: ./.github/workflows/2-sales-run.yml
+    uses: ./.github/workflows/sales-run.yml
     with:
       action: delete
       id: ${{ inputs.id }}
