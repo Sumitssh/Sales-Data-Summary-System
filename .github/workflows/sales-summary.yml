@@ -1,22 +1,20 @@
-name: Sales Data Summary
+name: Sales Run (shared)
 
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
       action:
-        description: "What do you want to do?"
-        type: choice
+        type: string
         required: true
-        options: [add, view, delete, total]
-      value:
-        description: "Product name (add) or Product ID (view/delete, blank = all)"
-        required: false
-
-permissions:
-  contents: write
-
-concurrency:
-  group: sales-data
+      name:
+        type: string
+        default: ""
+      price:
+        type: string
+        default: ""
+      id:
+        type: string
+        default: ""
 
 jobs:
   run:
@@ -33,12 +31,14 @@ jobs:
       - name: Run program
         env:
           ACTION: ${{ inputs.action }}
-          VALUE: ${{ inputs.value }}
+          NAME: ${{ inputs.name }}
+          PRICE: ${{ inputs.price }}
+          ID: ${{ inputs.id }}
         run: |
           case "$ACTION" in
-            add)    printf '%s\n' 1 "$VALUE" 5 ;;
-            view)   printf '%s\n' 2 "$VALUE" 5 ;;
-            delete) printf '%s\n' 3 "$VALUE" y 5 ;;
+            add)    printf '%s\n' 1 "$NAME" "$PRICE" 5 ;;
+            view)   printf '%s\n' 2 "$ID" 5 ;;
+            delete) printf '%s\n' 3 "$ID" y 5 ;;
             total)  printf '%s\n' 4 5 ;;
           esac > answers.txt
           python sales_data_summary.py < answers.txt
