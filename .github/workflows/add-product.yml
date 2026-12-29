@@ -15,7 +15,7 @@ concurrency:
   group: sales-data
 jobs:
   call:
-    uses: ./.github/workflows/sales-run.yml
+    uses: ./.github/workflows/2-sales-run.yml
     with:
       action: add
       name: ${{ inputs.name }}

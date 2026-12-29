@@ -11,7 +11,7 @@ concurrency:
   group: sales-data
 jobs:
   call:
-    uses: ./.github/workflows/sales-run.yml
+    uses: ./.github/workflows/2-sales-run.yml
     with:
       action: view
       id: ${{ inputs.id }}
