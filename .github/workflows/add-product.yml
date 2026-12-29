@@ -9,6 +9,10 @@ on:
         description: "Price of one product"
         type: number
         required: true
+      quantity:
+        description: "Quantity"
+        type: number
+        required: true
 permissions:
   contents: write
 concurrency:
@@ -20,3 +24,4 @@ jobs:
       action: add
       name: ${{ inputs.name }}
       price: ${{ format('{0}', inputs.price) }}
+      quantity: ${{ format('{0}', inputs.quantity) }}
