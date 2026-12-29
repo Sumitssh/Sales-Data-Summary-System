@@ -8,7 +8,7 @@ import pandas as pd
 
 # Constants
 FILE_NAME = "sales.csv"
-COLUMNS = ["S.No", "Product_ID", "Product", "Price"]
+COLUMNS = ["S.No", "Product_ID", "Product", "Price", "Quantity"]
 INTERACTIVE = sys.stdin.isatty()
 
 # Create or load CSV file
@@ -46,9 +46,10 @@ def save_data():
 # 1. Add Product
 def add_product():
     """Add a new product."""
-    # Read both answers first, so none is left over for the menu
+    # Read all answers first, so none is left over for the menu
     product = ask("Enter Product Name: ")
     price_text = ask("Enter Price of one product: ")
+    quantity_text = ask("Enter Quantity: ")
 
     if not product:
         red_alert("Product name cannot be empty!")
@@ -66,6 +67,14 @@ def add_product():
         red_alert("Price must be a number greater than 0!")
         return
 
+    try:
+        quantity = int(quantity_text)
+    except ValueError:
+        quantity = 0
+    if quantity <= 0:
+        red_alert("Quantity must be a whole number greater than 0!")
+        return
+
     if sales_data.empty:
         product_id = 1
     else:
@@ -76,6 +85,7 @@ def add_product():
         "Product_ID": product_id,
         "Product": product,
         "Price": price,
+        "Quantity": quantity,
     }
     save_data()
     print("Product added successfully!")
@@ -143,8 +153,15 @@ def delete_product():
 
 # 4. Total Products
 def total_products():
-    """Display total number of products."""
+    """Display total number of products and total price."""
     print("Total Products:", len(sales_data))
+    if sales_data.empty:
+        print("Total Price: 0")
+        return
+    prices = pd.to_numeric(sales_data["Price"], errors="coerce").fillna(0)
+    quantities = pd.to_numeric(sales_data["Quantity"], errors="coerce").fillna(0)
+    total_price = (prices * quantities).sum()
+    print(f"Total Price: {total_price:.2f}")
 
 # Main Function
 def main():
