@@ -1,0 +1,22 @@
+name: ADD PRODUCT
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Product name"
+        required: true
+      price:
+        description: "Price of one product"
+        type: number
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: sales-data
+jobs:
+  call:
+    uses: ./.github/workflows/sales-run.yml
+    with:
+      action: add
+      name: ${{ inputs.name }}
+      price: ${{ format('{0}', inputs.price) }}
