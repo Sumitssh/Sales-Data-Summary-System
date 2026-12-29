@@ -1,0 +1,12 @@
+name: TOTAL SALES
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sales-data
+jobs:
+  call:
+    uses: ./.github/workflows/sales-run.yml
+    with:
+      action: total
