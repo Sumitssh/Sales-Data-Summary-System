@@ -13,6 +13,10 @@ on:
         description: "Quantity"
         type: number
         required: true
+      date:
+        description: "Sale date (YYYY-MM-DD)"
+        type: string
+        required: true
 permissions:
   contents: write
 concurrency:
@@ -25,3 +29,4 @@ jobs:
       name: ${{ inputs.name }}
       price: ${{ format('{0}', inputs.price) }}
       quantity: ${{ format('{0}', inputs.quantity) }}
+      date: ${{ inputs.date }}
