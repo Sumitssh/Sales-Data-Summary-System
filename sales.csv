@@ -1,6 +1,6 @@
-S.No,Product_ID,Product,Price,Quantity
-1,2,mouse,,
-2,3,pendrive,5000.0,
-3,4,cake,200.0,
-4,5,pen,50.0,
-5,6,book,60.0,1.0
+S.No,Product_ID,Product,Price,Quantity,Date
+1,2,mouse,,,
+2,3,pendrive,5000.0,,
+3,4,cake,200.0,,
+4,5,pen,50.0,,
+5,6,book,60.0,1.0,
