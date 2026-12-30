@@ -15,6 +15,9 @@ on:
       quantity:
         type: string
         default: ""
+      date:
+        type: string
+        default: ""
       id:
         type: string
         default: ""
@@ -37,10 +40,11 @@ jobs:
           NAME: ${{ inputs.name }}
           PRICE: ${{ inputs.price }}
           QUANTITY: ${{ inputs.quantity }}
+          DATE: ${{ inputs.date }}
           ID: ${{ inputs.id }}
         run: |
           case "$ACTION" in
-            add)    printf '%s\n' 1 "$NAME" "$PRICE" "$QUANTITY" 5 ;;
+            add)    printf '%s\n' 1 "$NAME" "$PRICE" "$QUANTITY" "$DATE" 5 ;;
             view)   printf '%s\n' 2 "$ID" 5 ;;
             delete) printf '%s\n' 3 "$ID" y 5 ;;
             total)  printf '%s\n' 4 5 ;;
