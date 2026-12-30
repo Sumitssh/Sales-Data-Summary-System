@@ -21,10 +21,10 @@ A Python-based CLI project to manage product records using Pandas and CSV, desig
 2. Select **Sales Data Summary** in the left sidebar.
 3. Click the **Run workflow** dropdown button.
 4. Choose an action:
-   - `add`: Enter the product name in the value field.
-   - `view`: Enter a Product ID to view one product, or leave blank to view all.
-   - `delete`: Enter a Product ID to delete one product, or leave blank to delete all.
-   - `total`: Leave the value field blank.
+   - `Add Product`: Enter the product name in the value field.
+   - `View Product`: Enter a Product ID to view one product, or leave blank to view all.
+   - `Delete Product`: Enter a Product ID to delete one product, or leave blank to delete all.
+   - `Total Product`: Leave the value field blank.
 5. Click the green **Run workflow** button.
 6. Click the completed workflow run → **run** → expand **Run program** to see the output. Any changes are automatically saved to `sales.csv`.
 
