@@ -1,20 +1,32 @@
-name: Sales Run 
+name: Sales Run
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
       action:
-        type: string
+        type: choice
+        description: "Choose an action"
         required: true
+        options:
+          - add
+          - view
+          - delete
+          - total
       name:
         type: string
+        description: "Product name (for add)"
         default: ""
       price:
         type: string
+        description: "Product price (for add)"
         default: ""
       id:
         type: string
+        description: "Product ID (for view/delete)"
         default: ""
+
+permissions:
+  contents: write
 
 jobs:
   run:
