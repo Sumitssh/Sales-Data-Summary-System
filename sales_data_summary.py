@@ -1,14 +1,13 @@
 """Project: Sales Data Summary System
 Description: Manage products using Pandas.
 """
-import math
 import os
 import sys
 import pandas as pd
 
 # Constants
 FILE_NAME = "sales.csv"
-COLUMNS = ["S.No", "Product_ID", "Product", "Price"]
+COLUMNS = ["S.No", "Product_ID", "Product"]
 INTERACTIVE = sys.stdin.isatty()
 
 # Create or load CSV file
@@ -21,10 +20,9 @@ else:
 # Add missing columns and keep only required columns
 for column in COLUMNS:
     if column not in sales_data.columns:
-        sales_data[column] = 0.0 if column == "Price" else ""
+        sales_data[column] = ""
 
 sales_data = sales_data[COLUMNS]
-sales_data["Price"] = pd.to_numeric(sales_data["Price"], errors="coerce")
 sales_data["S.No"] = range(1, len(sales_data) + 1)
 sales_data.to_csv(FILE_NAME, index=False)
 
@@ -48,9 +46,7 @@ def save_data():
 # 1. Add Product
 def add_product():
     """Add a new product."""
-    # Read all answers first, so none is left over for the menu
     product = ask("Enter Product Name: ")
-    price_text = ask("Enter Price of one product: ")
 
     if not product:
         red_alert("Product name cannot be empty!")
@@ -58,14 +54,6 @@ def add_product():
 
     if product.lower() in sales_data["Product"].astype(str).str.lower().values:
         red_alert("Product already exists!")
-        return
-
-    try:
-        price = float(price_text)
-    except ValueError:
-        price = 0
-    if not math.isfinite(price) or price <= 0:
-        red_alert("Price must be a number greater than 0!")
         return
 
     if sales_data.empty:
@@ -77,7 +65,6 @@ def add_product():
         "S.No": len(sales_data) + 1,
         "Product_ID": product_id,
         "Product": product,
-        "Price": price,
     }
     save_data()
     print("Product added successfully!")
@@ -145,14 +132,8 @@ def delete_product():
 
 # 4. Total Products
 def total_products():
-    """Display total number of products and total price."""
+    """Display total number of products."""
     print("Total Products:", len(sales_data))
-    if sales_data.empty:
-        print("Total Price: 0")
-        return
-    prices = pd.to_numeric(sales_data["Price"], errors="coerce").fillna(0)
-    total_price = prices.sum()
-    print(f"Total Price: {total_price:.2f}")
 
 # Main Function
 def main():
