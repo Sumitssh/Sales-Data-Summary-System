@@ -21,15 +21,17 @@ else:
 # Add missing columns and keep only required columns
 for column in COLUMNS:
     if column not in sales_data.columns:
-        sales_data[column] = ""
+        sales_data[column] = 0.0 if column == "Price" else ""
 
 sales_data = sales_data[COLUMNS]
+sales_data["Price"] = pd.to_numeric(sales_data["Price"], errors="coerce")
 sales_data["S.No"] = range(1, len(sales_data) + 1)
 sales_data.to_csv(FILE_NAME, index=False)
 
 def ask(prompt):
     """Read input; show the prompt only to a person."""
     return input(prompt if INTERACTIVE else "").strip()
+
 
 def red_alert(message):
     """Show a message in red."""
