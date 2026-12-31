@@ -1,7 +1,6 @@
 """Project: Sales Data Summary System
 Description: Manage products using Pandas.
 """
-from datetime import datetime
 import math
 import os
 import sys
@@ -9,7 +8,7 @@ import pandas as pd
 
 # Constants
 FILE_NAME = "sales.csv"
-COLUMNS = ["S.No", "Product_ID", "Product", "Price", "Quantity", "Date"]
+COLUMNS = ["S.No", "Product_ID", "Product", "Price", "Quantity"]
 INTERACTIVE = sys.stdin.isatty()
 
 # Create or load CSV file
@@ -51,7 +50,6 @@ def add_product():
     product = ask("Enter Product Name: ")
     price_text = ask("Enter Price of one product: ")
     quantity_text = ask("Enter Quantity: ")
-    date_text = ask("Enter Date (YYYY-MM-DD, press Enter for today): ")
 
     if not product:
         red_alert("Product name cannot be empty!")
@@ -77,15 +75,6 @@ def add_product():
         red_alert("Quantity must be a whole number greater than 0!")
         return
 
-    if not date_text:
-        date_text = datetime.now().strftime("%Y-%m-%d")
-    else:
-        try:
-            datetime.strptime(date_text, "%Y-%m-%d")
-        except ValueError:
-            red_alert("Date must be in YYYY-MM-DD format!")
-            return
-
     if sales_data.empty:
         product_id = 1
     else:
@@ -97,7 +86,6 @@ def add_product():
         "Product": product,
         "Price": price,
         "Quantity": quantity,
-        "Date": date_text,
     }
     save_data()
     print("Product added successfully!")
