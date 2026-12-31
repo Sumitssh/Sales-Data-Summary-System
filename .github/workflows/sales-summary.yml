@@ -7,9 +7,13 @@ on:
         description: "What do you want to do?"
         type: choice
         required: true
-        options: [add, view, delete, total]
+        options:
+          - Add Product
+          - View Products
+          - Delete Product
+          - Show Total Sales
       value:
-        description: "Product name (add) or Product ID (view/delete, blank = all)"
+        description: "Product name (Add Product) or Product ID (View/Delete, leave blank for all)"
         required: false
 
 permissions:
@@ -23,11 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-
       - run: pip install pandas
 
       - name: Run program
@@ -36,10 +38,10 @@ jobs:
           VALUE: ${{ inputs.value }}
         run: |
           case "$ACTION" in
-            add)    printf '%s\n' 1 "$VALUE" 5 ;;
-            view)   printf '%s\n' 2 "$VALUE" 5 ;;
-            delete) printf '%s\n' 3 "$VALUE" y 5 ;;
-            total)  printf '%s\n' 4 5 ;;
+            "Add Product")      printf '%s\n' 1 "$VALUE" 5 ;;
+            "View Products")    printf '%s\n' 2 "$VALUE" 5 ;;
+            "Delete Product")   printf '%s\n' 3 "$VALUE" y 5 ;;
+            "Show Total Sales") printf '%s\n' 4 5 ;;
           esac > answers.txt
           python sales_data_summary.py < answers.txt
 
