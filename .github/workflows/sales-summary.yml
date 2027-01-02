@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "What do you want to do?"
+        description: "Enter Choice"
         type: choice
         required: true
         options:
